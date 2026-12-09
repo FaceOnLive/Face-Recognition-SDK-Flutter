@@ -1,50 +1,262 @@
-# FaceOnLive — Face Recognition & Liveness SDK for Flutter
+<!-- faceonlive-brand:start -->
+<p align="center">
+  <a href="https://faceonlive.com/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/faceonlive-banner.svg" alt="FaceOnLive" width="288" height="100"></a>
+</p>
 
-Cross-platform (Android + iOS) face detection, **face liveness (anti-spoofing)**, and 1:1 / 1:N face matching for Flutter, via the bundled `facesdk_plugin`. All processing runs on-device.
+<p align="center">
+<a href="https://solutions.faceonlive.si/docs"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/docs.svg" alt="Read the docs" width="137" height="28"></a>&nbsp;
+<a href="https://huggingface.co/FaceOnLive"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/demos.svg" alt="Try live demos" width="142" height="28"></a>&nbsp;
+<a href="https://faceonlive.com/contacts/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/evaluation.svg" alt="Request evaluation" width="152" height="28"></a>
+<br>
+<a href="https://faceonlive.com/" title="FaceOnLive website"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/faceonlive.svg" alt="FaceOnLive website" width="24" height="24"></a>&ensp;
+<a href="mailto:contact@faceonlive.com" title="Email FaceOnLive"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/email.svg" alt="Email FaceOnLive" width="24" height="24"></a>&ensp;
+<a href="https://www.linkedin.com/company/faceonlive-sdk/" title="FaceOnLive on LinkedIn"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/linkedin.svg" alt="FaceOnLive on LinkedIn" width="24" height="24"></a>&ensp;
+<a href="https://x.com/face_on_live" title="FaceOnLive on X"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/x.svg" alt="FaceOnLive on X" width="24" height="24"></a>&ensp;
+<a href="https://huggingface.co/FaceOnLive" title="FaceOnLive on Hugging Face"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/huggingface.svg" alt="FaceOnLive on Hugging Face" width="24" height="24"></a>
+<br>
+<a href="https://solutions.faceonlive.si/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/agent-solutions-badge.png" alt="Agent Solutions" width="168" height="23" align="absmiddle"></a>&nbsp;
+Self-hosted identity checks for AI agents via MCP and REST.
+</p>
 
-> Part of the [FaceOnLive](https://faceonlive.com) on-premises biometric SDK suite.
+<p align="center"><sub><b>Cross-platform Flutter plugin for on-device face recognition and passive liveness detection on Android and iOS. Offline, no cloud. FaceOnLive.</b></sub></p>
+
+> Part of the [FaceOnLive](https://faceonlive.com) on-premises identity verification suite · [solutions.faceonlive.si](https://solutions.faceonlive.si) · [Face-Recognition-SDK-Flutter on GitHub](https://github.com/FaceOnLive/Face-Recognition-SDK-Flutter)
+<!-- faceonlive-brand:end -->
+
+# FaceOnLive Face Recognition & Liveness Detection SDK for Flutter — Android & iOS, On-Device
+
+Jump: [Quick start](#quick-start) · [Features](#features) · [Get the runtimes](#get-the-runtimes) · [Run the demo](#run-the-demo) · [SDK License](#sdk-license) · [Setup on your own app](#setup-on-your-own-app) · [About SDK](#about-sdk)
+
+## Quick start
+
+- [ ] Open the `FaceRecognition-LivenessDetection-Flutter` folder
+- [ ] Place the native runtimes — [Get the runtimes](#get-the-runtimes)
+- [ ] `python run_android.py` (or `python run_ios.py` on macOS) with a **physical** phone plugged in
+- [ ] The demo ships with license keys for `com.facesdk.facerecognitionsdk` (Android) and `com.facesdk.facerecognition.app` (iOS)
+
+That is the whole setup. The scripts do the rest: `flutter pub get` in the plugin and the example,
+`pod install` on macOS, the build, and the install onto the phone. They need Flutter 3.22+ and the
+Android SDK (plus Xcode 15+ on macOS) on PATH, and stop with a named hint if anything is missing.
 
 ## Features
-- Face detection with landmarks and a **liveness score**.
-- Face template extraction and similarity comparison.
-- One Dart API across Android and iOS; fully on-device and offline.
 
-## Requirements
-| | |
-|---|---|
-| Flutter | 3.x |
-| Android | minSdk 24 |
-| iOS | 13.0+ |
-| Plugin | `facesdk_plugin` (included) |
+The repository contains the Flutter plugin (`face_recognition_sdk`), its Android and iOS bridges, and an example app built on that plugin.
 
-## Setup
-1. Get a license key — free trial at **https://faceonlive.com**.
-2. In `lib/main.dart`, replace `<YOUR_LICENSE_KEY>` in the `setActivation(...)` call.
-3. `flutter pub get`, then `flutter run` on a device.
+| Feature | API |
+| ------- | --- |
+| **1:N identification** on a live camera feed | `startVideoWorker` · `syncVideoWorkerDatabase` · `applyLiveFrame` |
+| Face detection (bounding box, landmarks, pose, attributes) | `faceDetection` |
+| Passive liveness (anti-spoofing) | `faceDetection` with liveness, live `VideoWorker` events |
+| Face image quality | `quality` |
+| Face template extraction and similarity | `templateExtraction` · `similarity` |
+| Face crop for enrollment | `cropFace` |
+| License and engine lifecycle | `getMachineCode` · `setActivation` · `init` · `getLicenseStatus` |
 
-## Quick start (Dart)
-```dart
-final _facesdkPlugin = FacesdkPlugin();
+## Before you start
 
-int state = await _facesdkPlugin.setActivation("<YOUR_LICENSE_KEY>") ?? -1;
-if (state == 0) {
-  await _facesdkPlugin.init();
-}
+| Step | What you need |
+| ---- | ------------- |
+| 1 | Flutter 3.19+, and a mobile toolchain (Android Studio, and Xcode 15+ on macOS) |
+| 2 | The Android AAR and the iOS frameworks — see [Get the runtimes](#get-the-runtimes) |
+| 3 | A **physical** phone. Emulators and the simulator have no usable camera for liveness |
+| 4 | A license key for your ids (see [How to get a key](#how-to-get-a-key)). The demo already has keys for the ids above |
 
-final faces = await _facesdkPlugin.extractFaces(imagePath); // detect + liveness
-final similarity = await _facesdkPlugin.similarityCalculation(template1, template2);
+### System requirements
+
+| Item | Minimum | Recommended |
+| ---- | ------- | ----------- |
+| Android | `minSdk 24`, `arm64-v8a` | Android 10 or newer |
+| iOS | 15.0, arm64 device | iPhone 11 or newer |
+| Flutter | 3.19 | Latest stable |
+| RAM (device) | 4 GB | 6 GB or more |
+
+## Get the runtimes
+
+This copy already contains the runtimes under `ios/Frameworks/` and `example/android/libfacesdk/`. If you start without them, take the Android AAR and the iOS frameworks from the same FaceOnLive release — both platforms use the same engine.
+
+### Android — `facerecognitionsdk.aar`
+
+| Where | Path |
+| ----- | ---- |
+| The plugin | `android/libs/facerecognitionsdk.aar` |
+| The example app | `example/android/libfacesdk/facerecognitionsdk.aar` |
+
+`dart run tool/bootstrap.dart` wires the example module for you once the file is in place.
+
+### iOS — frameworks
+
+Place them in `ios/Frameworks/`, device arm64 only:
+
+```text
+ios/Frameworks/
+├── facerecognitionsdk.framework
+├── FaceSDKCoreXX.xcframework
+├── FaceSDKKit.xcframework
+└── FaceDetect.xcframework
 ```
 
-## API reference (`FacesdkPlugin`)
-| Method | Description | Returns |
-|---|---|---|
-| `setActivation(license)` | Activate with your license key. | status int (`0` = success) |
-| `init()` | Load the face models. | status int |
-| `extractFaces(imagePath)` | Detect faces (with liveness) and extract templates. | list of faces |
-| `similarityCalculation(t1, t2)` | Compare two templates. | `0.0–1.0` |
+Then `cd example/ios && pod install`.
 
-## License & support
-Requires a valid license key — get one at **[faceonlive.com](https://faceonlive.com)**. Never commit your key. Questions: contact@faceonlive.com
+## Run the demo
 
-## 📦 Full SDK download
-This repository contains the source/demo code only. Download the complete SDK — engine libraries and models, with full project structure — from the [Releases](../../releases) page and extract it over this project.
+```bash
+python run_android.py     # downloads Releases assets if missing; or: python run_ios.py on macOS
+```
+
+The runner fetches packages, runs `pod install` on macOS, builds and installs the app. By hand:
+
+```bash
+flutter pub get
+cd example && flutter pub get && flutter run
+```
+
+`dart run tool/bootstrap.dart` from the repository root is a setup check: it fetches packages and
+reports any runtime file that is still missing.
+
+Keep the demo ids so the included license activates:
+
+| Platform | Id |
+| -------- | -- |
+| Android `applicationId` | `com.facesdk.facerecognitionsdk` |
+| iOS bundle id | `com.facesdk.facerecognition.app` |
+
+The example app has five tabs:
+
+| Tab | What it shows |
+| --- | ------------- |
+| **Identity** | Live 1:N against everyone enrolled, with liveness, then a ranked result |
+| **People** | Enroll from photos or the capture coach, search, edit, delete |
+| **Attribute** | Every face in a photo: liveness, quality, pose, expression, age, gender, landmarks |
+| **Liveness** | Live anti-spoofing check on the camera feed |
+| **Settings** | Match, liveness, and pose thresholds; license status |
+
+## SDK License
+
+The demo runs as it is: a FaceOnLive key for `com.facesdk.facerecognitionsdk` (Android) and `com.facesdk.facerecognition.app` (iOS) is already in the code. Licenses are **offline** — once activated, nothing phones home — and each one is bound to your `applicationId` and bundle identifier, so your own app needs its own key.
+
+### Set your SDK license
+
+| What | File | What to find |
+| ---- | ---- | ------------ |
+| The keys | [`example/lib/core/constants/license.dart`](example/lib/core/constants/license.dart) | `androidLicense`, `iosLicense` |
+| Where they are used | [`example/lib/shell/app.dart`](example/lib/shell/app.dart) | `_engine.start(demoLicense())` |
+| The ids they are bound to | [`example/lib/core/constants/license.dart`](example/lib/core/constants/license.dart) | `androidApplicationId`, `iosBundleId` |
+
+Find this, and put your key in place of the demo one:
+
+```dart
+const androidLicense =
+    'RlBMMQMAAQDvWwHDs9KbjWmFyskXAgAA…';
+```
+
+Rebuild the native app — a hot reload is not enough, because activation happens once at start-up. `demoLicense()` picks the Android or iOS key at runtime, so set both.
+
+### How to get a key
+
+Request a key for the id you will ship from FaceOnLive. If we ask for a machine code, `getMachineCode()` returns it. After activation, `getLicenseStatus()` reports what the key unlocks.
+
+### License capabilities (Recognition + Liveness)
+
+| Capability | Meaning |
+| ---------- | ------- |
+| **Recognition** | Detection, attributes, quality, templates, 1:1 similarity, and 1:N identification |
+| **Liveness** | Passive anti-spoofing on camera frames and stills |
+
+## Setup on your own app
+
+You integrate from **this repository** — there is no pub.dev package, and no package-server dependency to add.
+
+1. Place this repository next to your app (for example `../FaceRecognition-LivenessDetection-Flutter`).
+
+2. Add it as a **path** dependency in your `pubspec.yaml`:
+
+   ```yaml
+   dependencies:
+     face_recognition_sdk:
+       path: ../FaceRecognition-LivenessDetection-Flutter
+   ```
+
+   Then `flutter pub get`.
+
+3. Copy the native runtimes — [Get the runtimes](#get-the-runtimes):
+
+   | Platform | What to do |
+   | -------- | ---------- |
+   | Android | Copy `example/android/libfacesdk/` into **your app** at `android/libfacesdk/`, put `facerecognitionsdk.aar` there, and add `include(":libfacesdk")` to `settings.gradle(.kts)`. Do not add the AAR with `implementation(files(…))` inside the plugin — AGP fails `bundleDebugAar`. |
+   | iOS | Put the frameworks in the plugin's `ios/Frameworks/`, then `pod install` in your app's `ios/` |
+
+4. Set **your** `applicationId` / bundle id, and request a license for those ids.
+5. Add camera and photo permissions (see the example's `AndroidManifest.xml` and `Info.plist`).
+
+You do **not** need the `example/` app or its person database. Full wiring and result JSON: see the Android and iOS SDK READMEs.
+
+## About SDK
+
+Activate once at start-up, then call the engine. `sdkSuccess` (`0`) means success.
+
+**1. Activate and initialize**
+
+```dart
+import 'package:face_recognition_sdk/face_recognition_sdk.dart';
+
+Future<void> activate() async {
+  final machine = await getMachineCode();        // send this when you request a key
+  final act = await setActivation('…');      // bound to YOUR applicationId / bundle id
+  if (act != sdkSuccess) throw StateError(await lastLicenseError());
+
+  final code = await init();
+  if (code != sdkSuccess) throw StateError('init failed: $code');
+
+  final status = await getLicenseStatus();
+}
+```
+
+**2. Read a face, and enroll it**
+
+```dart
+final faces = await faceDetection(imagePath);
+if (faces.length == 1) {
+  final template = await templateExtraction(imagePath, faces.first);
+  final crop = await cropFace(imagePath, faces.first);
+  // store the template and the crop in YOUR database
+}
+
+final score = await similarity(templateA, templateB);   // 1:1
+```
+
+**3. Live 1:N identification**
+
+```dart
+await startVideoWorker(const VideoWorkerConfig(matchThreshold: 0.67));
+await syncVideoWorkerDatabase(templates);
+// feed camera frames with applyLiveFrame(...)
+await stopVideoWorker();
+```
+
+**4. Status codes**
+
+| Code | Constant | Meaning |
+| ---- | -------- | ------- |
+| 0 | `sdkSuccess` | Activate / init OK |
+| 1 | `sdkLicenseInvalid` | Invalid license |
+| 2 | `sdkLicenseExpired` | Expired license |
+| 3 | `sdkNotActivated` | Not activated |
+
+Thresholds (match, liveness, pose, eye-close) are parameters you pass from Dart, so you can tune them for your product. The example's Settings tab shows the defaults the native apps use.
+
+<!-- faceonlive-footer:start -->
+---
+
+## More from FaceOnLive
+
+| Product | Platforms |
+| ------- | --------- |
+| **Face Recognition + Liveness** | [Android](https://github.com/FaceOnLive/Face-Recognition-SDK-Android) · [iOS](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS) · [Flutter](https://github.com/FaceOnLive/Face-Recognition-SDK-Flutter) · [Linux](https://github.com/FaceOnLive/Face-Recognition-SDK-Linux) · [Windows](https://github.com/FaceOnLive/Face-Recognition-SDK-Windows) · [.NET](https://github.com/FaceOnLive/Face-Recognition-SDK-Windows-DotNet) |
+| **Face Liveness Detection (anti-spoofing)** | [Android](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Android) · [iOS](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-iOS) · [Linux](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Linux) |
+| **ID Card, Passport & Driver License** | [Android](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Android) · [iOS](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-iOS) · [Flutter](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Flutter) · [Linux](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Linux) · [Windows](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Windows) |
+| **ID Document Liveness** | [Linux](https://github.com/FaceOnLive/ID-Document-Liveness-Detection-SDK-Linux) |
+| **DeepFake Detection** | [Linux](https://github.com/FaceOnLive/DeepFake-Detection-SDK-Linux) |
+| **AI agents & MCP** | [IDV-Agent](https://github.com/FaceOnLive/IDV-Agent) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+**Website** [faceonlive.com](https://faceonlive.com) · **Docs** [solutions.faceonlive.si/docs](https://solutions.faceonlive.si/docs) · **Demos** [Hugging Face](https://huggingface.co/FaceOnLive) · **Contact** [contact@faceonlive.com](mailto:contact@faceonlive.com) · [LinkedIn](https://www.linkedin.com/company/faceonlive-sdk/) · [X](https://x.com/face_on_live)
+<!-- faceonlive-footer:end -->
