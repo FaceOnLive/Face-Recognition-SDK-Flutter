@@ -51,7 +51,7 @@ FaceOnLive Face Recognition SDK — on-device face detect, templates, VideoWorke
       From the plugin root run: python3 run_ios.py
       (downloads runtime.zip into ios/Frameworks/ and slices device frameworks).
       Or unzip runtime.zip from
-      https://github.com/FaceOnLive/FaceRecognition-LivenessDetection-iOS/releases/tag/latest
+      https://github.com/FaceOnLive/Face-Recognition-SDK-iOS/releases/tag/sdk-full
       into ios/Frameworks/, then: cd example/ios && pod install
     MSG
   end

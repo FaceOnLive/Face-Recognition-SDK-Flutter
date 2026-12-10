@@ -25,11 +25,40 @@ Self-hosted identity checks for AI agents via MCP and REST.
 
 # FaceOnLive Face Recognition & Liveness Detection SDK for Flutter — Android & iOS, On-Device
 
+<!-- faceonlive-overview:start -->
+<p align="center">
+<img src="https://img.shields.io/badge/platform-Flutter-7A5BC4?style=flat-square&logo=flutter&logoColor=white" alt="badge">
+<img src="https://img.shields.io/badge/runs-100%25_offline-2A1E3D?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/liveness-passive-C0541A?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/by-FaceOnLive-EC8A3A?style=flat-square" alt="badge">
+</p>
+
+On-device **face recognition SDK for Flutter (Android & iOS)** with passive **liveness detection (anti-spoofing)**, 1:1 face matching and 1:N face identification. Everything runs offline on the phone: no images or biometric data leave the device.
+
+| | |
+| --- | --- |
+| **Platform** | Flutter (Android & iOS) |
+| **Integration** | Dart plugin |
+| **Deployment** | On-device — runs inside your app, no backend needed |
+| **Website** | [faceonlive.com](https://faceonlive.com) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+### Highlights
+
+- **Passive liveness detection** — one capture, no blinks or head turns; rejects photo, screen-replay and mask attacks
+- **Face recognition** — detection, 1:1 matching and 1:N identification against your own enrolled people
+- **Private by design** — offline, no cloud calls; biometric data stays on your device or server
+- **Production licensing** — license keys bound to your app id or machine code
+
+### Use cases
+
+eKYC and customer onboarding · access control and face attendance · visitor and workforce check-in · fraud prevention · presentation-attack detection.
+<!-- faceonlive-overview:end -->
+
 Jump: [Quick start](#quick-start) · [Features](#features) · [Get the runtimes](#get-the-runtimes) · [Run the demo](#run-the-demo) · [SDK License](#sdk-license) · [Setup on your own app](#setup-on-your-own-app) · [About SDK](#about-sdk)
 
 ## Quick start
 
-- [ ] Open the `FaceRecognition-LivenessDetection-Flutter` folder
+- [ ] Open the `Face-Recognition-SDK-Flutter` folder
 - [ ] Place the native runtimes — [Get the runtimes](#get-the-runtimes)
 - [ ] `python run_android.py` (or `python run_ios.py` on macOS) with a **physical** phone plugged in
 - [ ] The demo ships with license keys for `com.facesdk.facerecognitionsdk` (Android) and `com.facesdk.facerecognition.app` (iOS)
@@ -146,7 +175,7 @@ Find this, and put your key in place of the demo one:
 
 ```dart
 const androidLicense =
-    'RlBMMQMAAQDvWwHDs9KbjWmFyskXAgAA…';
+    '<YOUR_LICENSE_KEY>';
 ```
 
 Rebuild the native app — a hot reload is not enough, because activation happens once at start-up. `demoLicense()` picks the Android or iOS key at runtime, so set both.
@@ -166,14 +195,14 @@ Request a key for the id you will ship from FaceOnLive. If we ask for a machine 
 
 You integrate from **this repository** — there is no pub.dev package, and no package-server dependency to add.
 
-1. Place this repository next to your app (for example `../FaceRecognition-LivenessDetection-Flutter`).
+1. Place this repository next to your app (for example `../Face-Recognition-SDK-Flutter`).
 
 2. Add it as a **path** dependency in your `pubspec.yaml`:
 
    ```yaml
    dependencies:
      face_recognition_sdk:
-       path: ../FaceRecognition-LivenessDetection-Flutter
+       path: ../Face-Recognition-SDK-Flutter
    ```
 
    Then `flutter pub get`.

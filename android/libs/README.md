@@ -5,7 +5,7 @@ AGP rejects that for Flutter plugin library modules (`bundleDebugAar` fails).
 
 ## Correct wiring (same as the example)
 
-1. Download [Android runtime (GitHub release)](https://github.com/FaceOnLive/FaceRecognition-LivenessDetection-Android/releases/tag/latest)
+1. Download [Android runtime (GitHub release)](https://github.com/FaceOnLive/Face-Recognition-SDK-Android/releases/tag/sdk-full)
 2. Copy the `libfacesdk` folder from this repo’s `example/android/libfacesdk/` into **your app’s** `android/` tree
 3. Place `facerecognitionsdk.aar` inside that folder
 4. In your app `android/settings.gradle(.kts)`:

@@ -11,7 +11,7 @@ void main() async {
   if (!pubspec.existsSync() ||
       !pubspec.readAsStringSync().contains('name: face_recognition_sdk')) {
     stderr.writeln(
-      'Run from the FaceRecognition-Flutter repo root '
+      'Run from the Face-Recognition-SDK-Flutter repo root '
       '(folder that contains pubspec.yaml for face_recognition_sdk).',
     );
     exitCode = 1;
@@ -73,7 +73,7 @@ void main() async {
         allPresent = false;
         missing(
           fw.path,
-          'Unzip runtime.zip from FaceRecognition-LivenessDetection-iOS Releases into ios/Frameworks/.',
+          'Unzip runtime.zip from Face-Recognition-SDK-iOS Releases into ios/Frameworks/.',
         );
       }
     }

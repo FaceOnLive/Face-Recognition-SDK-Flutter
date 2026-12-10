@@ -26,4 +26,4 @@ Camera / photos: `Podfile` `post_install` sets `PERMISSION_CAMERA=1` and
 
 ## Get the runtimes
 
-**[iOS runtime — GitHub release](https://github.com/FaceOnLive/FaceRecognition-LivenessDetection-iOS/releases/tag/latest)**
+**[iOS runtime — GitHub release](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS/releases/tag/sdk-full)**

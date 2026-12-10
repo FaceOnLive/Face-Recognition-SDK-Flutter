@@ -4,4 +4,4 @@
 
 ## Get the runtimes
 
-**[Android runtime — GitHub release](https://github.com/FaceOnLive/FaceRecognition-LivenessDetection-Android/releases/tag/latest)**
+**[Android runtime — GitHub release](https://github.com/FaceOnLive/Face-Recognition-SDK-Android/releases/tag/sdk-full)**

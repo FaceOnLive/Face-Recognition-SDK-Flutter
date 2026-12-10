@@ -12,19 +12,19 @@ import zipfile
 from pathlib import Path
 
 GH = "https://github.com/FaceOnLive"
-REC_ANDROID = "FaceRecognition-LivenessDetection-Android"
-REC_IOS = "FaceRecognition-LivenessDetection-iOS"
-LIV_ANDROID = "FaceLivenessDetection-Android"
-LIV_IOS = "FaceLivenessDetection-iOS"
+REC_ANDROID = "Face-Recognition-SDK-Android"
+REC_IOS = "Face-Recognition-SDK-iOS"
+LIV_ANDROID = "Face-Liveness-Detection-SDK-Android"
+LIV_IOS = "Face-Liveness-Detection-SDK-iOS"
 
 AAR_NAME = "facerecognitionsdk.aar"
-AAR_URL = f"{GH}/{REC_ANDROID}/releases/download/latest/{AAR_NAME}"
-AAR_PAGE = f"{GH}/{REC_ANDROID}/releases/tag/latest"
-RUNTIME_ZIP_URL = f"{GH}/{REC_IOS}/releases/download/latest/runtime.zip"
-RUNTIME_PAGE = f"{GH}/{REC_IOS}/releases/tag/latest"
-BRIDGE_ZIP_URL = f"{GH}/{LIV_IOS}/releases/download/latest/bridge.zip"
-BRIDGE_PAGE = f"{GH}/{LIV_IOS}/releases/tag/latest"
-LIVENESS_LIBS_URL = f"{GH}/{LIV_ANDROID}/releases/download/latest/liveness-libs.zip"
+AAR_URL = f"{GH}/{REC_ANDROID}/releases/download/sdk-full/{AAR_NAME}"
+AAR_PAGE = f"{GH}/{REC_ANDROID}/releases/tag/sdk-full"
+RUNTIME_ZIP_URL = f"{GH}/{REC_IOS}/releases/download/sdk-full/runtime.zip"
+RUNTIME_PAGE = f"{GH}/{REC_IOS}/releases/tag/sdk-full"
+BRIDGE_ZIP_URL = f"{GH}/{LIV_IOS}/releases/download/sdk-full/bridge.zip"
+BRIDGE_PAGE = f"{GH}/{LIV_IOS}/releases/tag/sdk-full"
+LIVENESS_LIBS_URL = f"{GH}/{LIV_ANDROID}/releases/download/sdk-full/liveness-libs.zip"
 LIVENESS_LIBS_PAGE = f"{GH}/{LIV_ANDROID}/releases/latest"
 
 ENGINE_IOS = (

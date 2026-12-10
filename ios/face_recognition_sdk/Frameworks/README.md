@@ -15,4 +15,4 @@ This folder is reserved if a future SPM `Package.swift` needs in-package binarie
 
 ## Get the runtimes
 
-**[iOS runtime — GitHub release](https://github.com/FaceOnLive/FaceRecognition-LivenessDetection-iOS/releases/tag/latest)**
+**[iOS runtime — GitHub release](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS/releases/tag/sdk-full)**
